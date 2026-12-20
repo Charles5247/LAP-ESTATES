@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from 'react'
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
@@ -27,9 +28,13 @@ const nextSteps = [
   "We agree scope and fees in writing before any work begins.",
 ];
 
-export default async function ContactPage({ searchParams }: PageProps) {
+async function PrefilledEnquiryForm({ searchParams }: PageProps) {
   const params = await searchParams;
 
+  return <EnquiryForm defaultInterest={params.interest} defaultMessage={params.message} />;
+}
+
+export default function ContactPage({ searchParams }: PageProps) {
   return (
     <>
       <PageHero
@@ -86,7 +91,9 @@ export default async function ContactPage({ searchParams }: PageProps) {
           </aside>
 
           <div className="rounded-3xl border border-line bg-white p-6 shadow-sm sm:p-10">
-            <EnquiryForm defaultInterest={params.interest} defaultMessage={params.message} />
+            <Suspense fallback={<EnquiryForm />}>
+              <PrefilledEnquiryForm searchParams={searchParams} />
+            </Suspense>
           </div>
         </Container>
       </section>

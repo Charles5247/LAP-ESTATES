@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { PropertyCard } from "@/components/properties/PropertyCard";
 import { PropertyFilters } from "@/components/properties/PropertyFilters";
 import { Container } from "@/components/ui/Container";
@@ -20,19 +21,7 @@ export const metadata: Metadata = {
 
 type SearchParams = Promise<{ q?: string; type?: string; listing?: string; sort?: string }>;
 
-export default async function PropertiesPage({ searchParams }: { searchParams: SearchParams }) {
-  const params = await searchParams;
-
-  const filters = {
-    query: params.q?.trim() ?? "",
-    type: parseType(params.type),
-    listing: parseListing(params.listing),
-  };
-  const sort = parseSort(params.sort);
-
-  const all = await getProperties();
-  const results = sortProperties(filterProperties(all, filters), sort);
-
+export default function PropertiesPage({ searchParams }: { searchParams: SearchParams }) {
   return (
     <>
       <section className="border-b border-line bg-soft py-12 sm:py-14">
@@ -47,6 +36,39 @@ export default async function PropertiesPage({ searchParams }: { searchParams: S
         </Container>
       </section>
 
+      <Suspense fallback={<ListingSkeleton />}>
+        <PropertyListing searchParams={searchParams} />
+      </Suspense>
+    </>
+  );
+}
+
+function ListingSkeleton() {
+  return (
+    <section aria-label="Property listings" className="py-10 sm:py-14">
+      <Container>
+        <div className="h-[140px] animate-pulse rounded-2xl bg-soft" aria-busy="true" />
+      </Container>
+    </section>
+  );
+}
+
+/** Reads the URL query, so it streams in behind the Suspense boundary above. */
+async function PropertyListing({ searchParams }: { searchParams: SearchParams }) {
+  const params = await searchParams;
+
+  const filters = {
+    query: params.q?.trim() ?? "",
+    type: parseType(params.type),
+    listing: parseListing(params.listing),
+  };
+  const sort = parseSort(params.sort);
+
+  const all = await getProperties();
+  const results = sortProperties(filterProperties(all, filters), sort);
+
+  return (
+    <>
       <section aria-label="Property listings" className="py-10 sm:py-14">
         <Container className="flex flex-col gap-8">
           <PropertyFilters
