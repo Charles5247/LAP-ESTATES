@@ -74,11 +74,11 @@ export function PageHero({
         </p>
         {children && <div className="mt-2 flex flex-col gap-3 sm:flex-row">{children}</div>}
       </Container>
-      {backgroundImage && (
+      {/* {backgroundImage && (
         <p className="absolute bottom-3 right-4 z-20 rounded bg-ink/65 px-2 py-1 text-[10px] font-medium text-white sm:right-8">
           Representative imagery
         </p>
-      )}
+      )} */}
     </section>
   );
 }

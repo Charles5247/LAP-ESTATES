@@ -21,7 +21,7 @@ export async function Footer() {
   const configuredSocials = socialPlatforms.filter(({ key }) => siteConfig.socialLinks[key]);
 
   return (
-    <footer className="border-t border-white/10 bg-[#171a2b] text-footer-text">
+    <footer className="border-t border-white/10 bg-dark-charcoal text-footer-text">
       <Container className="py-12 sm:py-14 lg:py-16">
         <div className="grid gap-10 border-b border-white/10 pb-10 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_1fr_1.2fr] lg:gap-12">
           <div className="max-w-sm">
