@@ -9,6 +9,13 @@ export const siteConfig = {
   phone: ["+234 7032233342", "+234 8111160600"],
   email: "luckyandpatners@gmail.com",
   address: "3 Bompai Road, Opp. Grand Central Hotel, Kano, Kano State",
+  socialLinks: {
+    // Add the firm's verified profile URLs here before publishing these links.
+    instagram: "",
+    facebook: "",
+    linkedin: "",
+    youtube: "",
+  },
 } as const;
 
 export const navItems: NavItem[] = [
