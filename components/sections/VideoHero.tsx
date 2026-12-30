@@ -28,11 +28,12 @@ export function VideoHero() {
         className="absolute inset-0 -z-10 h-full w-full object-cover motion-reduce:hidden"
         autoPlay
         loop
+        muted
         playsInline
-        preload="auto"
+        preload="metadata"
         // poster="/videos/hero-poster.jpg"
         aria-hidden="true"
-        tabIndex={2}
+        tabIndex={-1}
         src="/videos/hero-loop.mp4"      
       />
         {/* <source src="" type="video/mp4" /> */}

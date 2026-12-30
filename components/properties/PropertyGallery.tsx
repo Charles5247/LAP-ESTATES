@@ -27,7 +27,13 @@ export function PropertyGallery({ title, images }: PropertyGalleryProps) {
         }}
         aria-roledescription="carousel"
       >
-        <PropertyImage source={images[index]} alt={`${title}, image ${index + 1} of ${total}`} />
+        <PropertyImage
+          source={images[index]}
+          alt={`Representative stock photo, not a photograph of ${title}, image ${index + 1} of ${total}`}
+        />
+        <span className="absolute bottom-3 left-3 rounded bg-ink/75 px-2 py-1 text-[10px] font-semibold text-white">
+          Representative image
+        </span>
 
         {total > 1 && (
           <>

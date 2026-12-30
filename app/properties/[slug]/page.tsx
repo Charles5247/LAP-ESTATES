@@ -127,6 +127,10 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                 ))}
               </ul>
             </section>
+            <p className="text-[12px] leading-relaxed text-body">
+              Listing details and availability can change. Contact our team to confirm current status
+              and arrange a discussion or viewing.
+            </p>
           </div>
 
           <aside aria-label="Price and enquiry" className="lg:sticky lg:top-24 lg:self-start">
@@ -143,7 +147,11 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
               <Button
                 href={`/contact?interest=${encodeURIComponent(
-                  property.type === "Warehouse" ? "Warehouse Leasing" : "Sales of Properties",
+                  property.listing === "For lease"
+                    ? property.type === "Warehouse"
+                      ? "Warehouse Leasing"
+                      : "Other"
+                    : "Sales of Properties",
                 )}&message=${encodeURIComponent(`I am interested in ${property.title} (${property.location}).`)}`}
                 size="lg"
                 className="w-full"

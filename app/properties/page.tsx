@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { PropertyCard } from "@/components/properties/PropertyCard";
 import { PropertyFilters } from "@/components/properties/PropertyFilters";
 import { Container } from "@/components/ui/Container";
+import { PageHero } from "@/components/ui/PageHero";
 import {
   filterProperties,
   getProperties,
@@ -29,17 +30,12 @@ type SearchParams = Promise<{
 export default function PropertiesPage({ searchParams }: { searchParams: SearchParams }) {
   return (
     <>
-      <section className="border-b border-line bg-soft py-12 sm:py-14">
-        <Container>
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-green">Properties</p>
-          <h1 className="mt-3 text-[32px] font-extrabold leading-tight tracking-tight text-ink sm:text-[40px]">
-            Find your next property
-          </h1>
-          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-body">
-            Warehouses, offices, homes and land, each independently surveyed and valued by our team.
-          </p>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="Property listings"
+        title={<>Find your next <span className="text-yellow">property.</span></>}
+        description="Explore warehouse, office, residential and land opportunities across Lagos. Contact our team to confirm current details and availability."
+        backgroundImage="/images/real-estate/lagos-skyline.jpg"
+      />
 
       <section aria-label="Property listings" className="py-10 sm:py-14">
         <Suspense

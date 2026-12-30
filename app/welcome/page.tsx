@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { CtaBand } from "@/components/sections/CtaBand";
 import { VideoHero } from "@/components/sections/VideoHero";
 
 export const metadata: Metadata = {
