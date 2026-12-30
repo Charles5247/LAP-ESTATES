@@ -27,9 +27,13 @@ export function MobileMenu({ onNavigate }: MobileMenuProps) {
           </li>
 
           <li className="pt-2">
-            <p className="px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-[0.12em] text-muted">
-              Services
-            </p>
+            <Link
+              href="/services"
+              onClick={onNavigate}
+              className="block rounded-lg px-3 py-3 text-[15px] font-bold text-ink hover:bg-soft"
+            >
+              All Services
+            </Link>
             <ul className="flex flex-col">
               {serviceNavItems.map((item) => (
                 <li key={item.href}>

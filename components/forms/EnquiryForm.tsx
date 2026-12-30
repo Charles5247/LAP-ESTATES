@@ -25,7 +25,7 @@ const fieldClass =
 export function EnquiryForm({ defaultInterest, defaultMessage = "", className }: EnquiryFormProps) {
   const initialInterest = enquiryInterests.includes(defaultInterest as (typeof enquiryInterests)[number])
     ? (defaultInterest as string)
-    : "Warehouse Leasing";
+    : "Other";
 
   const [values, setValues] = useState<EnquiryInput>({
     name: "",

@@ -29,6 +29,7 @@ export default function ServicesPage() {
           </>
         }
         description="Three specialist services, delivered by surveyors and market experts who know Lagos property."
+        backgroundImage="/images/real-estate/warehouse.jpg"
       >
         <a
           href="#warehouse-leasing"

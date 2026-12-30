@@ -141,7 +141,7 @@ export function PropertyFilters({ initial, resultCount }: PropertyFiltersProps) 
             <Button type="submit" className="h-11 flex-1 lg:flex-none">
               Apply
             </Button>
-            <Button variant="outline" className="h-11" onClick={handleReset}>
+            <Button type="button" variant="outline" className="h-11" onClick={handleReset}>
               Reset
             </Button>
           </div>

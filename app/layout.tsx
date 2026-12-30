@@ -43,7 +43,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-NG" className={jakarta.variable}>
+    <html lang="en-NG" className={jakarta.variable} data-scroll-behavior="smooth">
       <body className="flex min-h-dvh flex-col overflow-x-clip">
         <a
           href="#main-content"

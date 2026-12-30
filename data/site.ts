@@ -13,15 +13,15 @@ export const siteConfig = {
 
 export const navItems: NavItem[] = [
   { label: "Home", href: "/" },
+  { label: "Properties", href: "/properties" },
   { label: "About", href: "/about" },
-  { label: "Management", href: "/about#management" },
   { label: "Contact", href: "/contact" },
 ];
 
 export const serviceNavItems: NavItem[] = [
-  { label: "Warehouse Leasing", href: "/properties?type=Warehouse" },
-  { label: "Property Valuation", href: "/contact?interest=Property+Valuation" },
-  { label: "Sales of Properties", href: "/properties?listing=For+sale" },
+  { label: "Warehouse Leasing", href: "/services/warehouse-leasing" },
+  { label: "Property Valuation", href: "/services/property-valuation" },
+  { label: "Sales of Properties", href: "/services/sales-of-properties" },
 ];
 
 // /* Gradient stand-ins for photography. Replace with real images when supplied. */
@@ -45,7 +45,7 @@ export const services: Service[] = [
     items: ["Site inspection & matching", "Lease negotiation", "Tenant management"],
     href: "/properties?type=Warehouse",
     accent: "yellow",
-    image: gradients.warehouse,
+    image: "/images/real-estate/warehouse.jpg",
   },
   {
     id: "property-valuation",
@@ -57,7 +57,7 @@ export const services: Service[] = [
     items: ["Market & rental valuation", "Insurance & mortgage reports", "Land & building surveys"],
     href: "/contact?interest=Property+Valuation",
     accent: "navy",
-    image: gradients.valuation,
+    image: "/images/real-estate/office.jpg",
   },
   {
     id: "sales-of-properties",
@@ -69,7 +69,7 @@ export const services: Service[] = [
     items: ["Verified listings", "Buyer & seller advisory", "Transaction support"],
     href: "/properties?listing=For+sale",
     accent: "green",
-    image: gradients.sales,
+    image: "/images/real-estate/home.jpg",
   },
 ];
 

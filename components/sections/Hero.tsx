@@ -1,8 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { PropertyImage } from "@/components/ui/PropertyImage";
-import { heroImage, heroStats } from "../../data/site";
+import { heroStats } from "../../data/site";
 
 const trustPoints = ["Certified professionals", "Bank-accepted reports", "Prime locations"];
 
@@ -56,7 +55,7 @@ export function Hero() {
           <div className="relative h-85 overflow-hidden rounded-[28px] sm:h-95">
             {/* <PropertyImage source={heroImage} alt="Warehouse and skyline at dusk" /> */}
             <div className="relative h-full w-full bg-cover bg-center bg-red-600">
-              <video src="/videos/hero-loop.mp4" autoPlay loop className="object-cover h-full"/>
+          <video src="/videos/hero-loop.mp4" autoPlay loop muted playsInline preload="metadata" className="h-full w-full object-cover motion-reduce:hidden" aria-hidden="true" />
             </div>
           </div>
 

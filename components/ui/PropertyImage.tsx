@@ -1,15 +1,14 @@
 import { cn } from "@/data/lib/utils";
 
 interface PropertyImageProps {
-  /** CSS background-image value (gradient placeholder) or an image URL. */
+  /** CSS background-image value or an image URL. */
   source: string;
   alt: string;
   className?: string;
 }
 
 /**
- * Renders a placeholder until real photography is supplied. When `source`
- * is an image URL, switch this to next/image with fill and sizes.
+ * Renders either a local/remote image URL or a CSS background image.
  */
 export function PropertyImage({ source, alt, className }: PropertyImageProps) {
   const isUrl = source.startsWith("http") || source.startsWith("/");

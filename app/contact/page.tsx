@@ -42,7 +42,7 @@ export default function ContactPage({ searchParams }: PageProps) {
           </>
         }
         description="Share a few details and a surveyor will respond within one business day."
-        tone="soft"
+        backgroundImage="/images/real-estate/office.jpg"
       />
 
       <section aria-labelledby="enquiry-form-heading" className="bg-white py-16 sm:py-20">

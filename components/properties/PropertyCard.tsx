@@ -18,9 +18,12 @@ export function PropertyCard({ property }: PropertyCardProps) {
       >
         <PropertyImage
           source={property.gallery[0]}
-          alt={`${property.title}, ${property.location}`}
+          alt={`Representative ${property.type.toLowerCase()} stock photo, not a photograph of ${property.title}`}
           className="transition-transform duration-500 group-hover:scale-105"
         />
+        <span className="absolute bottom-3 left-3 rounded bg-ink/75 px-2 py-1 text-[10px] font-semibold text-white">
+          Representative image
+        </span>
         <div className="absolute left-4 top-4 flex gap-2">
           <span className="rounded-md bg-white px-2.5 py-1 text-[11px] font-bold text-ink">
             {property.listing}
