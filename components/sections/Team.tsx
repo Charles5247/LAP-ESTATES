@@ -18,11 +18,11 @@ export function Team() {
           description="Experienced, certified and accountable leaders guiding every engagement."
         />
 
-        <ul className="mt-12 flex sm:flex-row justify-center gap-5">
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {team.map((member) => (
             <li
               key={member.name}
-              className="flex flex-row lg:flex-col items-center rounded-2xl border border-line bg-white p-6 gap-6 w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(25%-0.9375rem)]"
+              className="flex min-w-0 flex-row items-center gap-6 rounded-2xl border border-line bg-white p-6 lg:flex-col"
             >
               <span
                 aria-hidden="true"
@@ -40,7 +40,7 @@ export function Team() {
                   member.initials
                 )}
               </span>
-              <span className="flex flex-col gap-1 lg:text-center">
+              <span className="flex min-w-0 flex-col gap-1 lg:text-center">
                 <h3 className="lg:mt-4 text-[15px] font-bold text-ink">{member.name}</h3>
                 <p className="lg:mt-1 text-[12px] font-bold text-green">{member.role}</p>
                 <p className="lg:mt-2 text-[12px] leading-relaxed text-body">{member.bio}</p>

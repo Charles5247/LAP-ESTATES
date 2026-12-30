@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ContactCta } from "../components/sections/ContactCta";
-import { Hero } from "../components/sections/Hero";
 import { Services } from "../components/sections/Services";
 import { WhoWeAre } from "../components/sections/WhoWeAre";
 import { Team } from "../components/sections/Team";

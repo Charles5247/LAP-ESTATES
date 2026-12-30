@@ -32,7 +32,6 @@ export default function AboutPage() {
           </>
         }
         description="A firm of certified surveyors, valuers and agents helping owners, investors and businesses make confident property decisions."
-        backgroundImage="/images/real-estate/lagos-skyline.jpg"
       />
 
       <section aria-labelledby="story-heading" className="bg-white py-16 sm:py-20 lg:py-24">
