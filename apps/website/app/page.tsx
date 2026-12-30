@@ -4,6 +4,7 @@ import { Hero } from "../components/sections/Hero";
 import { Services } from "../components/sections/Services";
 import { WhoWeAre } from "../components/sections/WhoWeAre";
 import { Team } from "../components/sections/Team";
+import { CeoMessage } from "@/components/sections/CeoMessage";
 
 export const metadata: Metadata = {
   title: "Surveyors, Valuers & Real Estate Agents in Lagos",
@@ -25,6 +26,7 @@ export default function HomePage() {
       <Services />
       <WhoWeAre />
       <Team />
+      <CeoMessage />
       <ContactCta />
     </>
   );

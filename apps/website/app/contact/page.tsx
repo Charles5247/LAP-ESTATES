@@ -67,12 +67,14 @@ export default function ContactPage({ searchParams }: PageProps) {
             <div className="flex flex-col gap-3 rounded-2xl border border-line bg-soft p-6">
               <p className="text-[12px] font-bold uppercase tracking-widest text-muted">Prefer to call?</p>
               <ul className="flex flex-col gap-3 text-[14px] text-ink">
-                <li className="flex items-center gap-3">
+              {siteConfig.phone.map((number) => (
+                <li key={number} className="flex items-center gap-3">
                   <Phone aria-hidden="true" className="h-4 w-4 text-navy" />
-                  <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`} className="hover:underline">
-                    {siteConfig.phone}
+                  <a href={`tel:${number.replace(/\s/g, "")}`} className="hover:underline">
+                    {number}
                   </a>
                 </li>
+              ))}
                 <li className="flex items-center gap-3">
                   <Mail aria-hidden="true" className="h-4 w-4 text-navy" />
                   <a href={`mailto:${siteConfig.email}`} className="hover:underline">

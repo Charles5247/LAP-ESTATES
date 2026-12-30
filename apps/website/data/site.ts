@@ -6,9 +6,9 @@ export const siteConfig = {
   tagline: "Surveyors & Valuers",
   description:
     "LAP Estates is a firm of estate surveyors, valuers and real estate agents. We combine technical rigour with market knowledge so owners, investors and businesses can lease, value and trade property with confidence.",
-  phone: "+234 800 000 0000",
-  email: "info@lapestates.com",
-  address: "12 Marina Road, Lagos",
+  phone: ["+234 7032233342", "+234 8111160600"],
+  email: "luckyandpatners@gmail.com",
+  address: "3 Bompai Road, Opp. Grand Central Hotel, Kano, Kano State",
 } as const;
 
 export const navItems: NavItem[] = [
@@ -113,16 +113,16 @@ export const stats: Stat[] = [
 
 export const team: TeamMember[] = [
   {
-    name: "Lucky Aigbe",
-    role: "Managing Partner, FNIVS",
+    name: "Lucky Aigbekaen",
+    role: "Principal Partner, FNIVS",
     bio: "Leads strategy and valuation practice",
     initials: "LA",
     image: LuckyAigbe,
   },
   {
-    name: "Ngozi Bello",
-    role: "Head of Valuation",
-    bio: "Oversees reports for banks and insurers",
+    name: "Chris Ogbonna",
+    role: "Branch Manager",
+    bio: "Oversees the activities for the Kano branch",
     initials: "NB",
   },
   {

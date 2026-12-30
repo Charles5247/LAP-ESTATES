@@ -1,27 +1,15 @@
 {
-  "name": "frontend",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "lucide-react": "^1.88.0",
-    "next": "16.5.1",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
-  },
-  "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.1",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "name": "lap-estates",
+    "private": true,
+    "workspaces": ["packages/*", "apps/*"],
+    "scripts": {
+      "dev:website": "npm run dev -w @lap/website",
+      "dev:admin": "npm run dev -w @lap/admin",
+      "dev:landlord": "npm run dev -w @lap/landlord",
+      "build": "npm run build -w @lap/website && npm run build -w @lap/admin && npm run build -w @lap/landlord",
+      "lint": "npm run lint --workspaces --if-present",
+      "db:migrate": "npm run db:migrate -w @lap/db",
+      "db:seed": "npm run db:seed -w @lap/db",
+      "db:generate": "npm run db:generate -w @lap/db"
+    }
   }
-}

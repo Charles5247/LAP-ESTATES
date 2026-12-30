@@ -55,8 +55,13 @@ export function Hero() {
           />
           <div className="relative h-85 overflow-hidden rounded-[28px] sm:h-95">
             {/* <PropertyImage source={heroImage} alt="Warehouse and skyline at dusk" /> */}
-            <div className="relative h-full w-full bg-cover bg-center bg-red-600">
-              <video src="/videos/hero-loop.mp4" autoPlay loop className="object-cover h-full"/>
+            <div className="relative h-full w-full bg-cover bg-center">
+              <video 
+                src="/videos/hero-loop.mp4" 
+                className="object-cover h-full"
+                autoPlay 
+                loop
+              />
             </div>
           </div>
 
