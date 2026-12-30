@@ -40,8 +40,8 @@ export const leadershipVideos: LeadershipVideo[] = [
   },
   {
     name: "Christian Ogbonna",
-    role: "Partner, Lucky Aigbe & Partners",
-    description: "A short introduction from one of our partners.",
+    role: "Kano Branch Manager, Lucky Aigbe & Partners",
+    description: "A short introduction from one of our branch managers.",
     src: "/videos/leadership-partner.mp4",
     poster: "/videos/leadership-partner-poster.jpg",
   },

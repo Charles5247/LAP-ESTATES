@@ -8,9 +8,13 @@ interface ContactCtaProps {
   defaultMessage?: string;
 }
 
-export function ContactCta({ defaultInterest, defaultMessage }: ContactCtaProps) {
+export function  ContactCta({ defaultInterest, defaultMessage }: ContactCtaProps) {
   const contactItems = [
-    { icon: Phone, label: siteConfig.phone, href: `tel:${siteConfig.phone.replace(/\s/g, "")}` },
+    ...siteConfig.phone.map((number) => ({
+      icon: Phone,
+      label: number,
+      href: `tel:${number.replace(/\s/g, "")}`,
+    })),
     { icon: Mail, label: siteConfig.email, href: `mailto:${siteConfig.email}` },
     { icon: MapPin, label: siteConfig.address, href: undefined },
   ];

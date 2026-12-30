@@ -6,15 +6,14 @@ export const siteConfig = {
   tagline: "Surveyors & Valuers",
   description:
     "LAP Estates is a firm of estate surveyors, valuers and real estate agents. We combine technical rigour with market knowledge so owners, investors and businesses can lease, value and trade property with confidence.",
-  phone: "+234 800 000 0000",
-  email: "info@lapestates.com",
-  address: "12 Marina Road, Lagos",
+  phone: ["+234 7032233342", "+234 8111160600"],
+  email: "luckyandpatners@gmail.com",
+  address: "3 Bompai Road, Opp. Grand Central Hotel, Kano, Kano State",
 } as const;
 
 export const navItems: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Management", href: "/about#management" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -113,28 +112,28 @@ export const stats: Stat[] = [
 
 export const team: TeamMember[] = [
   {
-    name: "Lucky Aigbe",
-    role: "Managing Partner, FNIVS",
+    name: "Lucky Aigbekan",
+    role: "Principal Partner, FNIVS",
     bio: "Leads strategy and valuation practice",
     initials: "LA",
     image: LuckyAigbe,
   },
   {
-    name: "Ngozi Bello",
-    role: "Head of Valuation",
-    bio: "Oversees reports for banks and insurers",
-    initials: "NB",
+    name: "Christian Ogbonna",
+    role: "Branch Manager",
+    bio: "Oversees the activities for the Kano branch",
+    initials: "CO",
   },
-  {
-    name: "Tunde Adeyemi",
-    role: "Director, Leasing",
-    bio: "Manages warehouse and commercial portfolio",
-    initials: "TA",
-  },
-  {
-    name: "Amaka Eze",
-    role: "Head of Sales",
-    bio: "Guides buyers and sellers to closing",
-    initials: "AE",
-  },
+  // {
+  //   name: "Tunde Adeyemi",
+  //   role: "Director, Leasing",
+  //   bio: "Manages warehouse and commercial portfolio",
+  //   initials: "TA",
+  // },
+  // {
+  //   name: "Amaka Eze",
+  //   role: "Head of Sales",
+  //   bio: "Guides buyers and sellers to closing",
+  //   initials: "AE",
+  // },
 ];

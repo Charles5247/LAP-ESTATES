@@ -24,6 +24,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        backgroundImage="/images/bgimage.jpeg"
         eyebrow="About LAP Estates"
         title={
           <>
@@ -57,7 +58,7 @@ export default function AboutPage() {
       <WhoWeAre />
       <Team />
       <LeadershipVideos />
-      <VideoShowcase />
+      {/* <VideoShowcase /> */}
 
       <CtaBand
         title="Work with a team you can trust."
