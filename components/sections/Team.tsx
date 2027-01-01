@@ -38,7 +38,7 @@ export function Team() {
               >
                 {member.image ? (
                   <Image
-                    src={member.image}
+                    src={member.image.src}
                     alt=""
                     width={80}
                     height={80}
@@ -57,7 +57,7 @@ export function Team() {
 
               {member.linkedin && (
                 <div
-                  className="invisible absolute inset-0 flex items-center justify-center rounded-2xl bg-linear-to-t from-line/50 from-5% to-transparent to-30% opacity-0 transition-opacity duration-300 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-50"
+                  className="invisible absolute inset-0 flex items-center justify-center rounded-2xl bg-linear-to-t from-line/50 from-5% to-transparent to-30% opacity-0 transition-opacity duration-300 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
                 >
                   <a
                     href={member.linkedin}
