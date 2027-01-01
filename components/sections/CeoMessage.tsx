@@ -9,7 +9,7 @@ export function CeoMessage() {
       <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="relative mx-auto aspect-4/5 w-full max-w-95 overflow-hidden rounded-3xl">
           <Image
-            src={CeoImage}
+            src={ceoMessage.image}
             alt={`Photo of ${ceoMessage.name}, ${ceoMessage.title}`}
             fill
             sizes="(max-width: 1024px) 100vw, 40vw"

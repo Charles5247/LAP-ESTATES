@@ -34,7 +34,8 @@ export interface TeamMember {
   role: string;
   bio: string;
   initials: string;
-  image?: StaticImageData 
+  image?: StaticImageData,
+  linkedin?: string;
 }
 
 export interface ProcessStep {

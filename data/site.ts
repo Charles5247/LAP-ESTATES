@@ -1,5 +1,6 @@
 import type { NavItem, Service, Stat, TeamMember, Value, ProcessStep } from "../types/site";
 import LuckyAigbe from "@/assets/images/Mr Lucky Aigbe.jpg";
+import Christian from "@/assets/images/Mr Christian.jpg"
 
 export const siteConfig = {
   name: "LAP Estates",
@@ -120,16 +121,18 @@ export const stats: Stat[] = [
 
 export const team: TeamMember[] = [
   {
-    name: "Lucky Aigbekan",
+    name: "Lucky Aigbekaen",
     role: "Principal Partner, FNIVS",
     bio: "Leads strategy and valuation practice",
     initials: "LA",
     image: LuckyAigbe,
+    linkedin: "https://www.linkedin.com/in/lucky-aigbekaen-b3412a447/"
   },
   {
     name: "Christian Ogbonna",
     role: "Branch Manager",
     bio: "Oversees the activities for the Kano branch",
+    image: Christian,
     initials: "CO",
   },
   // {
