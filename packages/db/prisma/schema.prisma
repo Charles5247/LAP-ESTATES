@@ -1,0 +1,131 @@
+// LAP Estates database schema.
+//
+// SQLite does not support Prisma enums, so role and status fields are plain
+// strings. Allowed values are defined in lib/constants.ts and validated on the
+// server before every write.
+
+generator client {
+  provider        = "prisma-client-js"
+  engineType      = "client"
+  // The query compiler runs without a native query engine binary, and the
+  // libSQL adapter connects to SQLite. Both are installed from npm.
+  previewFeatures = ["queryCompiler", "driverAdapters"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  phone        String?
+  /// "ADMIN" | "LANDLORD"
+  role         String
+  /// "PENDING_APPROVAL" | "ACTIVE" | "SUSPENDED". Landlords need admin approval before they can sign in.
+  accountStatus String @default("ACTIVE")
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  sessions     Session[]
+  properties   Property[]
+  reviews      ReviewEvent[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  /// SHA-256 of the session token. The raw token only lives in the cookie.
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Property {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  description     String
+  /// "Warehouse" | "Commercial" | "Residential" | "Land"
+  type            String
+  /// "For sale" | "For lease"
+  listing         String
+  /// Area shown on cards, e.g. "Apapa, Lagos".
+  location        String
+  /// Full street address, shown on the detail page and to admins.
+  address         String
+  /// Price in NGN.
+  price           Int
+  /// Optional suffix shown after the price, e.g. "/ year".
+  priceSuffix     String?
+  bedrooms        Int?
+  bathrooms       Int?
+  sizeSqm         Int
+  /// JSON-encoded string array of amenities and facilities.
+  features        String   @default("[]")
+  featured        Boolean  @default(false)
+  /// "PENDING" | "CHANGES_REQUESTED" | "REJECTED" | "APPROVED"
+  approvalStatus  String   @default("PENDING")
+  /// "PUBLISHED" | "UNPUBLISHED". Only approved listings may be published.
+  publication     String   @default("UNPUBLISHED")
+  /// Reason given when a listing is rejected.
+  rejectionReason String?
+  /// Message from the admin when changes are requested.
+  reviewNote      String?
+  /// Ownership details supplied with the listing.
+  ownerName       String
+  ownerPhone      String?
+  ownerId         String
+  owner           User     @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  images          PropertyImage[]
+  videos          PropertyVideo[]
+  reviews         ReviewEvent[]
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([ownerId])
+  @@index([approvalStatus, publication])
+}
+
+model PropertyImage {
+  id         String   @id @default(cuid())
+  propertyId String
+  url        String
+  alt        String
+  sortOrder  Int      @default(0)
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@index([propertyId])
+}
+
+model PropertyVideo {
+  id         String   @id @default(cuid())
+  propertyId String
+  url        String
+  title      String
+  sortOrder  Int      @default(0)
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@index([propertyId])
+}
+
+/// Audit trail of review decisions, shown to admins and to the landlord.
+model ReviewEvent {
+  id         String   @id @default(cuid())
+  propertyId String
+  actorId    String
+  /// "SUBMITTED" | "APPROVED" | "REJECTED" | "CHANGES_REQUESTED" | "RESUBMITTED"
+  //  | "PUBLISHED" | "UNPUBLISHED" | "FEATURED" | "UNFEATURED"
+  action     String
+  note       String?
+  createdAt  DateTime @default(now())
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  actor      User     @relation(fields: [actorId], references: [id], onDelete: Cascade)
+
+  @@index([propertyId])
+}

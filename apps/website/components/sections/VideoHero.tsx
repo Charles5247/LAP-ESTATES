@@ -1,6 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { PropertyImage } from "../ui/PropertyImage";
+import { heroImage, heroStats } from "@/data/site";
 
 /*
  * Full-width hero with a looping background video.
@@ -26,11 +28,12 @@ export function VideoHero() {
         className="absolute inset-0 -z-10 h-full w-full object-cover motion-reduce:hidden"
         autoPlay
         loop
+        muted
         playsInline
-        preload="auto"
+        preload="metadata"
         // poster="/videos/hero-poster.jpg"
         aria-hidden="true"
-        tabIndex={2}
+        tabIndex={-1}
         src="/videos/hero-loop.mp4"      
       />
         {/* <source src="" type="video/mp4" /> */}
@@ -38,7 +41,7 @@ export function VideoHero() {
       {/* Overlay keeps the text readable over any part of the video. */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-navy/90 via-navy/70 to-navy/40" />
 
-      <Container className="py-24 sm:py-28 lg:py-32">
+      <Container className="grid items-center gap-12 py-14 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:py-20">
         <div className="max-w-2xl">
           <p className="inline-flex rounded-full bg-white/12 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-on-navy">
             Lucky Aigbe &amp; Partners · Estate surveyors &amp; valuers
@@ -74,6 +77,32 @@ export function VideoHero() {
               </li>
             ))}
           </ul>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-115 lg:max-w-none">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 translate-x-3 -translate-y-2.5 sm:translate-x-7 rounded-[28px] bg-yellow"
+          />
+          <div className="relative h-85 overflow-hidden rounded-[28px] sm:h-95">
+            <PropertyImage source={heroImage} alt="Warehouse and skyline at dusk" />
+            {/* <div className="relative h-full w-full bg-cover bg-center">
+              <video 
+                src="/videos/hero-loop.mp4" 
+                className="object-cover h-full"
+                autoPlay 
+                loop
+              />
+            </div> */}
+          </div>
+
+          <div className="absolute -bottom-5 -left-4 flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-ink shadow-xl sm:-left-8">
+            <span aria-hidden="true" className="h-9 w-9 rounded-lg bg-green" />
+            <div>
+              <p className="text-[20px] font-extrabold leading-none">{heroStats.value}</p>
+              <p className="mt-1 text-[11px] text-body">{heroStats.label}</p>
+            </div>
+          </div>
         </div>
       </Container>
     </section>

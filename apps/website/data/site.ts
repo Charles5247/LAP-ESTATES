@@ -9,19 +9,26 @@ export const siteConfig = {
   phone: ["+234 7032233342", "+234 8111160600"],
   email: "luckyandpatners@gmail.com",
   address: "3 Bompai Road, Opp. Grand Central Hotel, Kano, Kano State",
+  socialLinks: {
+    // Add the firm's verified profile URLs here before publishing these links.
+    instagram: "",
+    facebook: "",
+    linkedin: "",
+    youtube: "",
+  },
 } as const;
 
 export const navItems: NavItem[] = [
   { label: "Home", href: "/" },
+  { label: "Properties", href: "/properties" },
   { label: "About", href: "/about" },
-  { label: "Management", href: "/about#management" },
   { label: "Contact", href: "/contact" },
 ];
 
 export const serviceNavItems: NavItem[] = [
-  { label: "Warehouse Leasing", href: "/properties?type=Warehouse" },
-  { label: "Property Valuation", href: "/contact?interest=Property+Valuation" },
-  { label: "Sales of Properties", href: "/properties?listing=For+sale" },
+  { label: "Warehouse Leasing", href: "/services/warehouse-leasing" },
+  { label: "Property Valuation", href: "/services/property-valuation" },
+  { label: "Sales of Properties", href: "/services/sales-of-properties" },
 ];
 
 // /* Gradient stand-ins for photography. Replace with real images when supplied. */
@@ -45,7 +52,7 @@ export const services: Service[] = [
     items: ["Site inspection & matching", "Lease negotiation", "Tenant management"],
     href: "/properties?type=Warehouse",
     accent: "yellow",
-    image: gradients.warehouse,
+    image: "/images/real-estate/warehouse.jpg",
   },
   {
     id: "property-valuation",
@@ -57,7 +64,7 @@ export const services: Service[] = [
     items: ["Market & rental valuation", "Insurance & mortgage reports", "Land & building surveys"],
     href: "/contact?interest=Property+Valuation",
     accent: "navy",
-    image: gradients.valuation,
+    image: "/images/real-estate/office.jpg",
   },
   {
     id: "sales-of-properties",
@@ -69,7 +76,7 @@ export const services: Service[] = [
     items: ["Verified listings", "Buyer & seller advisory", "Transaction support"],
     href: "/properties?listing=For+sale",
     accent: "green",
-    image: gradients.sales,
+    image: "/images/real-estate/home.jpg",
   },
 ];
 
@@ -113,28 +120,28 @@ export const stats: Stat[] = [
 
 export const team: TeamMember[] = [
   {
-    name: "Lucky Aigbekaen",
+    name: "Lucky Aigbekan",
     role: "Principal Partner, FNIVS",
     bio: "Leads strategy and valuation practice",
     initials: "LA",
     image: LuckyAigbe,
   },
   {
-    name: "Chris Ogbonna",
+    name: "Christian Ogbonna",
     role: "Branch Manager",
     bio: "Oversees the activities for the Kano branch",
-    initials: "NB",
+    initials: "CO",
   },
-  {
-    name: "Tunde Adeyemi",
-    role: "Director, Leasing",
-    bio: "Manages warehouse and commercial portfolio",
-    initials: "TA",
-  },
-  {
-    name: "Amaka Eze",
-    role: "Head of Sales",
-    bio: "Guides buyers and sellers to closing",
-    initials: "AE",
-  },
+  // {
+  //   name: "Tunde Adeyemi",
+  //   role: "Director, Leasing",
+  //   bio: "Manages warehouse and commercial portfolio",
+  //   initials: "TA",
+  // },
+  // {
+  //   name: "Amaka Eze",
+  //   role: "Head of Sales",
+  //   bio: "Guides buyers and sellers to closing",
+  //   initials: "AE",
+  // },
 ];

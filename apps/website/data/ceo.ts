@@ -1,6 +1,4 @@
 
-import CeoImage from "@/assets/images/Ceo Image.jpg"
-
 export const ceoMessage = {
     name: "Lucky Aigbekaen",
     title: "Chief Executive Officer, LAP Estates",

@@ -34,7 +34,7 @@ export function Services() {
               className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-lg"
             >
               <div className="relative h-44 shrink-0">
-                <PropertyImage source={service.image} alt={`${service.title} illustration`} />
+                <PropertyImage source={service.image} alt={`Representative stock photo illustrating ${service.title}`} />
                 <span
                   aria-hidden="true"
                   className={cn(
@@ -42,6 +42,9 @@ export function Services() {
                     accentClass[service.accent],
                   )}
                 />
+                <span className="absolute bottom-3 right-3 rounded bg-ink/75 px-2 py-1 text-[10px] font-semibold text-white">
+                  Representative photo
+                </span>
               </div>
 
               <div className="flex flex-1 flex-col p-6">

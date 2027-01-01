@@ -7,25 +7,53 @@ interface PageHeroProps {
   description: string;
   children?: React.ReactNode;
   tone?: "navy" | "soft";
+  className?: string;
+  /** Path to an image in the public folder, e.g. "/images/page-hero.jpg". */
+  backgroundImage?: string;
 }
 
 /** Shared hero for inner pages, matching the navy home hero. */
-export function PageHero({ eyebrow, title, description, children, tone = "navy" }: PageHeroProps) {
+export function PageHero({
+  eyebrow,
+  title,
+  description,
+  children,
+  tone = "navy",
+  className,
+  backgroundImage,
+}: PageHeroProps) {
   const isNavy = tone === "navy";
+  const hasImage = Boolean(backgroundImage);
 
   return (
     <section
       aria-labelledby="page-heading"
       className={cn(
-        "py-16 sm:py-20 lg:py-24",
+        "relative isolate overflow-hidden py-16 sm:py-20 lg:py-24",
         isNavy ? "bg-navy text-white" : "border-b border-line bg-soft text-ink",
+        hasImage && "text-white",
+        className,
       )}
     >
-      <Container className="flex max-w-[900px] flex-col gap-5 lg:mx-0 lg:max-w-none lg:px-10">
+      {hasImage && (
+        <>
+          <div
+            aria-hidden="true"
+            className={`absolute inset-0 -z-10 bg-cover bg-center mix-blend-luminosity `}
+            style={{ backgroundImage: `url(${backgroundImage})`, opacity: 0.6 }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-20 bg-navy"
+          />
+        </>
+      )}
+
+      <Container className="relative flex max-w-225 flex-col gap-5 lg:mx-0 lg:max-w-none lg:px-10">
         <p
           className={cn(
             "text-[11px] font-bold uppercase tracking-[0.12em]",
-            isNavy ? "text-yellow" : "text-green",
+            isNavy || hasImage ? "text-yellow" : "text-green",
           )}
         >
           {eyebrow}
@@ -39,13 +67,18 @@ export function PageHero({ eyebrow, title, description, children, tone = "navy" 
         <p
           className={cn(
             "max-w-xl text-[15px] leading-relaxed",
-            isNavy ? "text-on-navy" : "text-body",
+            isNavy || hasImage ? "text-on-navy" : "text-body",
           )}
         >
           {description}
         </p>
         {children && <div className="mt-2 flex flex-col gap-3 sm:flex-row">{children}</div>}
       </Container>
+      {/* {backgroundImage && (
+        <p className="absolute bottom-3 right-4 z-20 rounded bg-ink/65 px-2 py-1 text-[10px] font-medium text-white sm:right-8">
+          Representative imagery
+        </p>
+      )} */}
     </section>
   );
 }

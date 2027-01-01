@@ -22,31 +22,28 @@ export function Team() {
           {team.map((member) => (
             <li
               key={member.name}
-              className="flex flex-row lg:flex-col items-center rounded-2xl border border-line bg-white p-6 gap-6"
+              className="flex min-w-0 flex-row items-center gap-6 rounded-2xl border border-line bg-white p-6 lg:flex-col"
             >
               <span
                 aria-hidden="true"
-                className="flex h-20 w-20 items-center justify-center rounded-full border-[3px] border-yellow bg-linear-to-br from-[#8B6A44] to-[#D6CBB8] text-[18px] font-bold text-white overflow-hidden"
+                className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-[3px] border-yellow bg-linear-to-br from-[#8B6A44] to-[#D6CBB8] text-[18px] font-bold text-white overflow-hidden"
               >
-                {
-                  member.image != null ? (
-                    <Image
-                      src={member.image}
-                      alt={member.name}
-                      width={80}
-                      height={80}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    member.initials
-                  )
-                }
+                {member.image != null ? (
+                  <Image
+                    src={member.image}
+                    alt={member.name}
+                    width={80}
+                    height={80}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  member.initials
+                )}
               </span>
-              <span className="flex flex-col gap-1 lg:text-center">
+              <span className="flex min-w-0 flex-col gap-1 lg:text-center">
                 <h3 className="lg:mt-4 text-[15px] font-bold text-ink">{member.name}</h3>
                 <p className="lg:mt-1 text-[12px] font-bold text-green">{member.role}</p>
                 <p className="lg:mt-2 text-[12px] leading-relaxed text-body">{member.bio}</p>
-
               </span>
             </li>
           ))}

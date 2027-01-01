@@ -48,15 +48,18 @@ export function Header() {
             Home
           </Link>
 
-          <div ref={servicesRef} className="relative">
+          <div ref={servicesRef} className="relative inline-flex items-center gap-1">
+            <Link href="/services" className={linkClass}>
+              Services
+            </Link>
             <button
               type="button"
-              className={`${linkClass} inline-flex items-center gap-1`}
-              // aria-expanded={servicesOpen}
-              // aria-controls="services-menu"
+              className={`${linkClass} inline-flex h-8 w-8 items-center justify-center`}
+              aria-label="Show service pages"
+              aria-expanded={servicesOpen}
+              aria-controls="services-menu"
               onClick={() => setServicesOpen(!servicesOpen)}
             >
-              Services
               <ChevronDown
                 aria-hidden="true"
                 className={`h-3.5 w-3.5 transition-transform ${servicesOpen ? "rotate-180" : ""}`}
@@ -93,8 +96,8 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <div className="hidden sm:block">
-            <Button href="/contact?interest=Property Valuation" size="sm">
-              Request a Quote
+            <Button href="/contact" size="sm">
+              Make an Enquiry
             </Button>
           </div>
           <button

@@ -5,7 +5,7 @@ import { WhoWeAre } from "@/components/sections/WhoWeAre";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { VideoShowcase } from "@/components/sections/VideoShowcase";
+import { ServicesShowcase } from "@/components/sections/ServicesShowcase";
 import { LeadershipVideos } from "@/components/sections/LeadershipVideos";
 
 export const metadata: Metadata = {
@@ -24,6 +24,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        backgroundImage="/images/bgimage.jpeg"
         eyebrow="About LAP Estates"
         title={
           <>
@@ -57,7 +58,7 @@ export default function AboutPage() {
       <WhoWeAre />
       <Team />
       <LeadershipVideos />
-      <VideoShowcase />
+      <ServicesShowcase />
 
       <CtaBand
         title="Work with a team you can trust."

@@ -61,7 +61,7 @@ async function AdminOverviewContent() {
           </Link>
         </div>
 
-        {/* {queue.length === 0 ? (
+        {queue.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-line bg-white p-8 text-center text-[14px] text-body">
             Nothing is waiting for review.
           </p>
@@ -82,7 +82,7 @@ async function AdminOverviewContent() {
               </li>
             ))}
           </ul>
-        )} */}
+        )}
       </section>
     </div>
   );
