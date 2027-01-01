@@ -14,7 +14,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { X } from 'lucide-react';
 
 /* ─── Config ─────────────────────────────────────────────────────────────── */
-const WHATSAPP_NUMBER   = '2347032233342';  // E.164 without +
+const WHATSAPP_NUMBER   = '2348111160600';  // E.164 without +
 const PRE_FILLED_MESSAGE = encodeURIComponent(
   'Hi LAP Support! My name is...'
 );
